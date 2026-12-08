@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cartridges"
+version = "0.1.0"
+description = "Cartridges at Scale: trainable, budgeted KV-cache representations of long documents via self-study"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "transformers>=4.57.1,<5.14",
+    "numpy>=1.26,<2.3",
+    "datasets>=2.19",
+    "pyarrow>=15",
+    "pandas",
+    "pydrantic",
+    "pydantic>=2",
+    "openai>=1.0",
+    "tqdm",
+    "einops",
+    "natsort",
+    "requests",
+]
+
+[project.optional-dependencies]
+# Evaluation on a vLLM server with the cartridge connector; tested with this vLLM version.
+serve = ["vllm==0.24.0", "aiohttp"]
+# Optional experiment tracking: logs to MLflow when MLFLOW_TRACKING_URI is set (tracking client only).
+mlflow = ["mlflow-skinny>=2.10"]
+
+[tool.setuptools.packages.find]
+include = ["cartridges*", "scripts*"]
+
+[tool.uv]
+# CUDA wheels (torch, vLLM) exist for Linux x86_64 only; uv.lock is resolved for that platform.
+environments = ["sys_platform == 'linux' and platform_machine == 'x86_64'"]

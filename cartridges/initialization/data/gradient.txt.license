@@ -1,0 +1,12 @@
+SPDX-FileCopyrightText: Wikipedia contributors
+SPDX-License-Identifier: CC-BY-SA-4.0
+
+gradient.txt is the text (wikitext) of the Wikipedia article "Gradient"
+(https://en.wikipedia.org/wiki/Gradient) by Wikipedia contributors, licensed under the
+Creative Commons Attribution-ShareAlike 4.0 International License
+(https://creativecommons.org/licenses/by-sa/4.0/). This file is NOT covered by the
+repository's CC-BY-NC-4.0 license.
+
+Changes: the article text appears twice, separated by a blank line, so the file is long
+enough to initialize large cartridges. The single copy of the text was taken from
+HazyResearch Cartridges (https://github.com/HazyResearch/cartridges).
